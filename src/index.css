@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cozy night sky palette for lofi vibes */
+    --background: 230 25% 12%;
+    --foreground: 45 30% 92%;
+
+    --card: 230 20% 16%;
+    --card-foreground: 45 30% 92%;
+
+    --popover: 230 20% 16%;
+    --popover-foreground: 45 30% 92%;
+
+    --primary: 45 90% 65%;
+    --primary-foreground: 230 25% 12%;
+
+    --secondary: 270 40% 50%;
+    --secondary-foreground: 45 30% 92%;
+
+    --muted: 230 15% 22%;
+    --muted-foreground: 230 10% 60%;
+
+    --accent: 175 60% 50%;
+    --accent-foreground: 230 25% 12%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 45 30% 92%;
+
+    --border: 230 15% 25%;
+    --input: 230 15% 25%;
+    --ring: 45 90% 65%;
+
+    --radius: 1rem;
+
+    /* Custom game colors */
+    --glow-primary: 45 90% 65%;
+    --glow-accent: 175 60% 50%;
+    --pixel-shadow: 230 25% 8%;
+    --level-progress: 120 50% 50%;
+    --xp-bar: 270 60% 60%;
+    
+    /* Gradients */
+    --gradient-night: linear-gradient(135deg, hsl(230 25% 12%), hsl(250 30% 18%), hsl(270 25% 15%));
+    --gradient-card: linear-gradient(145deg, hsl(230 20% 18%), hsl(230 20% 14%));
+    --gradient-glow: linear-gradient(135deg, hsl(45 90% 65%), hsl(35 95% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(175 60% 50%), hsl(185 70% 45%));
+  }
+
+  .dark {
+    --background: 230 25% 12%;
+    --foreground: 45 30% 92%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Nunito', sans-serif;
+    background: var(--gradient-night);
+    min-height: 100vh;
+  }
+
+  .font-pixel {
+    font-family: 'Press Start 2P', cursive;
+  }
+}
+
+@layer components {
+  /* Pixel-style box shadow */
+  .pixel-border {
+    box-shadow: 
+      4px 4px 0 hsl(var(--pixel-shadow)),
+      inset 0 2px 0 hsl(45 30% 92% / 0.1);
+  }
+
+  .pixel-border-sm {
+    box-shadow: 
+      2px 2px 0 hsl(var(--pixel-shadow)),
+      inset 0 1px 0 hsl(45 30% 92% / 0.1);
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.4),
+                0 0 40px hsl(var(--glow-primary) / 0.2);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(var(--glow-accent) / 0.4),
+                0 0 40px hsl(var(--glow-accent) / 0.2);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--glow-primary) / 0.6),
+                 0 0 20px hsl(var(--glow-primary) / 0.4);
+  }
+
+  /* Game card styles */
+  .game-card {
+    @apply rounded-xl p-4 md:p-6 transition-all duration-300;
+    background: var(--gradient-card);
+    border: 2px solid hsl(var(--border));
+  }
+
+  .game-card:hover {
+    transform: translateY(-4px);
+    border-color: hsl(var(--primary) / 0.5);
+  }
+
+  /* Level badge */
+  .level-badge {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full font-pixel text-xs;
+    background: var(--gradient-glow);
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Progress bar styles */
+  .progress-bar {
+    @apply h-3 rounded-full overflow-hidden;
+    background: hsl(var(--muted));
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500;
+    background: var(--gradient-glow);
+  }
+
+  /* Interactive button pulse */
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  /* Floating animation */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Pixel art style icons */
+  .pixel-icon {
+    image-rendering: pixelated;
+  }
+}
+
+@layer utilities {
+  /* Scrollbar styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.5);
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.7);
+  }
+}
+
+/* Keyframes */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--glow-primary) / 0.6),
+                0 0 50px hsl(var(--glow-primary) / 0.3);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--card)) 0%,
+    hsl(var(--muted)) 50%,
+    hsl(var(--card)) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
